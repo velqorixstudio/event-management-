@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AS Events &amp; Management | Ultra-Luxury Event Orchestration</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#e5e2e1",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "surface": "#131313",
+                    "surface-tint": "#e9c349",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline-variant": "#4d4635",
+                    "secondary": "#c8c6c5",
+                    "surface-container-low": "#1c1b1b",
+                    "primary-fixed-dim": "#e9c349",
+                    "outline": "#99907c",
+                    "secondary-container": "#474746",
+                    "surface-bright": "#3a3939",
+                    "on-secondary": "#313030",
+                    "surface-dim": "#131313",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed": "#ffe088",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-secondary-container": "#b7b5b4",
+                    "surface-variant": "#353534",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "tertiary": "#f3ca50",
+                    "tertiary-fixed-dim": "#eac249",
+                    "on-surface-variant": "#d0c5af",
+                    "on-tertiary": "#3d2f00",
+                    "on-tertiary-fixed": "#241a00",
+                    "inverse-primary": "#735c00",
+                    "primary-container": "#d4af37",
+                    "primary": "#f2ca50",
+                    "surface-container": "#201f1f",
+                    "on-surface": "#e5e2e1",
+                    "surface-container-highest": "#353534",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary": "#3c2f00",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-container": "#564300",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-fixed": "#241a00",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "tertiary-fixed": "#ffe08b",
+                    "on-primary-container": "#554300",
+                    "background": "#131313",
+                    "tertiary-container": "#d5af37",
+                    "on-secondary-fixed-variant": "#474746"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "24px",
+                    "unit": "8px",
+                    "margin-desktop": "80px",
+                    "section-gap": "160px",
+                    "gutter": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Manrope"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["42px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body::-webkit-scrollbar {
+            width: 6px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+        body::-webkit-scrollbar-thumb {
+            background: #d4af37;
+        }
+        .magnetic-area {
+            display: inline-block;
+            transition: transform 0.3s ease-out;
+        }
+        .mobile-menu-open {
+            overflow: hidden;
+        }
+        #mobile-nav {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-nav.active {
+            transform: translateX(0);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Atmospheric Background -->
+
+<!-- Navigation Shell -->
+<nav class="fixed top-0 w-full z-[70] bg-surface/10 backdrop-blur-xl border-b border-primary/20 shadow-2xl transition-all duration-500">
+<div class="flex justify-between items-center px-6 md:px-margin-desktop py-4 md:py-6 max-w-container-max mx-auto">
+<a class="font-display-lg text-2xl md:text-headline-md text-primary tracking-tighter" href="#">AS Events</a>
+<!-- Desktop Links -->
+<div class="hidden lg:flex gap-10 items-center">
+<a class="font-body-md text-sm uppercase tracking-widest text-primary font-bold border-b-2 border-primary pb-1" href="#home">Home</a>
+<a class="font-body-md text-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-300" href="#about">About</a>
+<a class="font-body-md text-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-300" href="#services">Services</a>
+<a class="font-body-md text-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-300" href="#gallery">Gallery</a>
+<a class="font-body-md text-sm uppercase tracking-widest text-on-surface hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<!-- Header Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden sm:block bg-primary text-on-primary px-6 md:px-8 py-2 md:py-3 font-bold tracking-widest uppercase text-[10px] md:text-xs hover:bg-primary-container transition-all active:scale-95">
+                    Consultation
+                </button>
+<!-- Hamburger Menu Toggle -->
+<button class="lg:hidden text-primary p-2" id="menu-toggle">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Mobile Navigation Overlay -->
+<div class="fixed inset-0 z-[80] bg-surface-container-lowest flex flex-col items-center justify-center lg:hidden" id="mobile-nav">
+<button class="absolute top-6 right-6 text-primary p-2" id="menu-close">
+<span class="material-symbols-outlined text-4xl">close</span>
+</button>
+<div class="flex flex-col gap-8 text-center">
+<a class="font-display-lg text-4xl text-primary" href="#home" onclick="toggleMenu()">Home</a>
+<a class="font-display-lg text-4xl text-on-surface" href="#about" onclick="toggleMenu()">About</a>
+<a class="font-display-lg text-4xl text-on-surface" href="#services" onclick="toggleMenu()">Services</a>
+<a class="font-display-lg text-4xl text-on-surface" href="#gallery" onclick="toggleMenu()">Gallery</a>
+<a class="font-display-lg text-4xl text-on-surface" href="#contact" onclick="toggleMenu()">Contact</a>
+<button class="mt-8 bg-primary text-on-primary px-10 py-4 font-bold uppercase tracking-widest text-sm" onclick="toggleMenu()">
+                Free Consultation
+            </button>
+</div>
+</div>
+<!-- WhatsApp Floating -->
+<a class="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[60] bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center" href="https://wa.me/yournumber" target="_blank">
+<span class="material-symbols-outlined text-3xl md:text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden px-margin-mobile md:px-margin-desktop" id="home">
+<!-- 3D Scene Integrated for all screens -->
+<div class="absolute inset-0 z-0 opacity-60 md:opacity-100">
+
+</div>
+<div class="max-w-container-max w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center relative z-20">
+<div class="text-center lg:text-left py-12">
+<span class="text-primary tracking-[0.3em] uppercase text-xs md:text-sm mb-6 block font-bold">Premier Event Architects</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-[1.1] mb-8">
+                        Creating <span class="italic text-primary-container">Extraordinary</span> Events &amp; Experiences
+                    </h1>
+<p class="text-on-surface-variant text-base md:text-body-lg max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                        From corporate galas to intimate celebrations, we orchestrate every detail with precision and artistic flair, ensuring your vision becomes a breathtaking reality.
+                    </p>
+<div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 md:gap-6 mb-16">
+<button class="magnetic-area bg-primary text-on-primary px-8 md:px-10 py-4 md:py-5 font-bold uppercase tracking-widest flex items-center justify-center gap-3 text-xs md:text-sm">
+                            WhatsApp Us
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="magnetic-area border border-primary/40 text-primary px-8 md:px-10 py-4 md:py-5 font-bold uppercase tracking-widest hover:bg-primary/5 transition-colors text-xs md:text-sm">
+                            Our Portfolio
+                        </button>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-8 max-w-lg mx-auto lg:mx-0">
+<div>
+<div class="text-primary font-display-lg text-3xl md:text-headline-lg mb-1">500+</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant">Events Managed</div>
+</div>
+<div>
+<div class="text-primary font-display-lg text-3xl md:text-headline-lg mb-1">1000+</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant">Happy Clients</div>
+</div>
+<div>
+<div class="text-primary font-display-lg text-3xl md:text-headline-lg mb-1">5+</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant">Years Legacy</div>
+</div>
+<div>
+<div class="text-primary font-display-lg text-3xl md:text-headline-lg mb-1">50+</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant">Partners</div>
+</div>
+</div>
+</div>
+<div class="hidden lg:block relative h-[600px]">
+<!-- Placeholder space for visual balance since animation is absolute -->
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-start">
+<div class="reveal-up md:sticky md:top-40">
+<h2 class="font-display-lg text-3xl md:text-headline-lg mb-6 md:mb-8">Crafting Perfection <br/><span class="text-primary italic">Through Passion</span></h2>
+<p class="text-on-surface-variant text-base md:text-body-lg mb-8 leading-relaxed">
+                        At AS Events &amp; Management, we believe every event is a blank canvas. Our mission is to paint it with memories that last a lifetime. Our team blends logistical mastery with creative brilliance.
+                    </p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">verified</span>
+<div>
+<h4 class="font-bold uppercase tracking-wide mb-1 text-sm md:text-base">Unrivaled Experience</h4>
+<p class="text-xs md:text-sm text-on-surface-variant">Half a decade of managing high-profile corporate and private luxury events.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">brush</span>
+<div>
+<h4 class="font-bold uppercase tracking-wide mb-1 text-sm md:text-base">Creative Prowess</h4>
+<p class="text-xs md:text-sm text-on-surface-variant">In-house designers and decorators who redefine aesthetic excellence.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline -->
+<div class="relative pl-8 md:pl-12 border-l border-primary/20 space-y-16 md:space-y-24 mt-12 md:mt-0">
+<div class="relative reveal-up">
+<div class="absolute -left-[36px] md:-left-[54px] top-0 w-3 md:w-4 h-3 md:h-4 rounded-full bg-primary shadow-[0_0_15px_rgba(212,175,55,1)]"></div>
+<span class="text-primary font-display-lg text-2xl md:text-headline-md block mb-4 italic">2018</span>
+<h3 class="text-xl md:text-2xl font-bold mb-4">The Foundation</h3>
+<p class="text-sm md:text-base text-on-surface-variant">AS Events was born with a vision to revolutionize the event management landscape through dedication and detail-oriented planning.</p>
+</div>
+<div class="relative reveal-up">
+<div class="absolute -left-[36px] md:-left-[54px] top-0 w-3 md:w-4 h-3 md:h-4 rounded-full bg-primary shadow-[0_0_15px_rgba(212,175,55,1)]"></div>
+<span class="text-primary font-display-lg text-2xl md:text-headline-md block mb-4 italic">2020</span>
+<h3 class="text-xl md:text-2xl font-bold mb-4">Corporate Excellence</h3>
+<p class="text-sm md:text-base text-on-surface-variant">Expanded portfolio to include MNCs, delivering tech-driven launch events and high-stakes annual meets.</p>
+</div>
+<div class="relative reveal-up">
+<div class="absolute -left-[36px] md:-left-[54px] top-0 w-3 md:w-4 h-3 md:h-4 rounded-full bg-primary shadow-[0_0_15px_rgba(212,175,55,1)]"></div>
+<span class="text-primary font-display-lg text-2xl md:text-headline-md block mb-4 italic">2023</span>
+<h3 class="text-xl md:text-2xl font-bold mb-4">Luxury Destination</h3>
+<p class="text-sm md:text-base text-on-surface-variant">Achieving a milestone of 500+ events, we now specialize in ultra-luxury destination weddings.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="bg-surface-container-lowest py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop" id="services">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16 md:mb-24">
+<h2 class="font-display-lg text-3xl md:text-headline-lg mb-6">Our Bespoke <span class="text-primary">Services</span></h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-sm md:text-base">Comprehensive suite of event solutions designed to cater to the most discerning tastes.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-gutter">
+<!-- Service Cards -->
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">favorite</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Weddings</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Elegant, soulful celebrations tailored to your love story.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">business_center</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Corporate</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Professional, high-impact events for branding and networking.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">cake</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Birthdays</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Themed parties that capture the essence of joy for every age.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">diamond</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Engagement</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Intimate ceremonies with focus on sophisticated decor.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">celebration</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Private Parties</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Exclusive gatherings with bespoke menus and elite entertainment.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">architecture</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Stage Decor</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Custom-built installations that transform any space into a masterpiece.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">lightbulb</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Lighting</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Dynamic atmospheric lighting and state-of-the-art visuals.</p>
+</div>
+<div class="glass-card p-8 md:p-10 group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl md:text-5xl mb-6 group-hover:scale-110 transition-transform">videocam</span>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 tracking-wide uppercase">Photography</h3>
+<p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">Cinematic coverage preserving your memories in high definition.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop" id="gallery">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-16 gap-8 text-center md:text-left">
+<div>
+<h2 class="font-display-lg text-3xl md:text-headline-lg mb-4">Captured <span class="text-primary italic">Moments</span></h2>
+<p class="text-on-surface-variant max-w-md text-sm md:text-base mx-auto md:mx-0">A glimpse into the extraordinary worlds we've created.</p>
+</div>
+<div class="flex gap-2 md:gap-4 flex-wrap justify-center">
+<button class="px-4 md:px-6 py-2 border border-primary text-[10px] uppercase tracking-widest text-primary font-bold">All</button>
+<button class="px-4 md:px-6 py-2 border border-primary/10 text-[10px] uppercase tracking-widest text-on-surface-variant hover:border-primary/50 transition-colors">Weddings</button>
+<button class="px-4 md:px-6 py-2 border border-primary/10 text-[10px] uppercase tracking-widest text-on-surface-variant hover:border-primary/50 transition-colors">Corporate</button>
+</div>
+</div>
+<!-- Masonry Layout (Responsive Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 md:auto-rows-[300px]">
+<div class="md:col-span-8 md:row-span-2 aspect-video md:aspect-auto overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A grand luxury wedding hall with gold-leaf ceiling details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB91GVDH_6pDS70Q3hMw6RmbimXGnRVRQY2u5RjucljNhxD-CkdZpSbOH-pONt7Sw106aDchsxr_-OONzjXYW3CXwsuz39F08crXD9nu9gMnMgFdrgEBXRvkApTJWYBs1RR8U4aprjm7pSCs2gWn-2dRgMHNf-EwzkG-HeN8gkhT2QNh0_3JdPMxicix_2tO-zF-kcVs2trCMtSTMzj4Q5VgTARhYiC369hC9ubVThivzVtvV4Miiv5uTAIugX92pS5GJzgbAroPEUd"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-end p-6 md:p-10">
+<div>
+<span class="text-primary text-[10px] uppercase tracking-[0.2em] mb-2 block">Wedding</span>
+<h4 class="text-xl md:text-2xl font-display-lg">The Royal Gala</h4>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 md:row-span-1 aspect-video md:aspect-auto overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic corporate product launch event." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpxN0DUB25pt-ZyJm2DGfB2PDwFlGaM5U5nXDa3_1Xc9k0N-hDDJcSI7OLCaPTUG-GeEt-xSq-VVugBeWKnITdHbyB3g5e_o4ZNKLvdOiYvAQQ4cmqnCira5dfH4_36mYgccvghZkuUWs8wjqLv8bb6Hdv04yA7MMlmoPr19dIc_RJh_faCL26diB00JiHXmImMrTNXSFmM4J6gH1Uf55CnxKbUTJ7x1LabkX2Fa2NP2KwvetNUKo_P6zEa4QxM1IMDnz-1C7e4QrD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-end p-6">
+<div>
+<span class="text-primary text-[10px] uppercase tracking-[0.2em] mb-1 block">Corporate</span>
+<h4 class="text-lg md:text-xl font-display-lg">Tech Summit</h4>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 md:row-span-1 aspect-video md:aspect-auto overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Sophisticated private rooftop party." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHeWUwU6gahqS9ZindSRxQWdR-JI_jbFJAeFe1bemOBy_NeA6Cdi9Te_5w58OleGg_C5_fIY31_CxaMt4-iqAEjMEeKMJWHDpvzZk8Ni4IrIH9pkqlNGYZt3P8yN_cMzOW14gfaGt8JTmlNR_DqfSptZBjJXztxz24Hkm1QiVKZE1PKgCPTMVd3rA8L4g_NQV0kJV5IEaJQSnSRx5k_5FQ8AyHIWx6QPR3k0PPqQTIDMiSFpB64pMcI0J4Frk_xJS-c_LRlXhYbRa0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-end p-6">
+<div>
+<span class="text-primary text-[10px] uppercase tracking-[0.2em] mb-1 block">Private Party</span>
+<h4 class="text-lg md:text-xl font-display-lg">Azure Soiree</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Event Journey -->
+<section class="py-20 md:py-section-gap bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 md:mb-32">
+<h2 class="font-display-lg text-3xl md:text-headline-lg mb-6">The Journey to <span class="text-primary italic">Excellence</span></h2>
+<p class="text-on-surface-variant text-sm md:text-base">Our methodical approach to crafting your perfect event.</p>
+</div>
+<div class="relative">
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-primary/20 -translate-y-1/2"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 md:gap-12 relative">
+<div class="text-center reveal-up">
+<div class="w-16 h-16 md:w-20 md:h-20 bg-surface-container-highest border border-primary/50 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 relative z-10 group hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-2xl md:text-3xl">chat_bubble</span>
+</div>
+<h4 class="font-bold uppercase tracking-widest text-[10px] md:text-sm mb-2 md:mb-4">Consultation</h4>
+<p class="text-[10px] md:text-xs text-on-surface-variant leading-relaxed">Understanding your vision.</p>
+</div>
+<div class="text-center reveal-up" style="transition-delay: 0.1s">
+<div class="w-16 h-16 md:w-20 md:h-20 bg-surface-container-highest border border-primary/50 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 relative z-10 group hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-2xl md:text-3xl">edit_note</span>
+</div>
+<h4 class="font-bold uppercase tracking-widest text-[10px] md:text-sm mb-2 md:mb-4">Planning</h4>
+<p class="text-[10px] md:text-xs text-on-surface-variant leading-relaxed">Budgeting and logistics.</p>
+</div>
+<div class="text-center reveal-up" style="transition-delay: 0.2s">
+<div class="w-16 h-16 md:w-20 md:h-20 bg-surface-container-highest border border-primary/50 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 relative z-10 group hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-2xl md:text-3xl">palette</span>
+</div>
+<h4 class="font-bold uppercase tracking-widest text-[10px] md:text-sm mb-2 md:mb-4">Designing</h4>
+<p class="text-[10px] md:text-xs text-on-surface-variant leading-relaxed">Aesthetic concepts.</p>
+</div>
+<div class="text-center reveal-up" style="transition-delay: 0.3s">
+<div class="w-16 h-16 md:w-20 md:h-20 bg-surface-container-highest border border-primary/50 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 relative z-10 group hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-2xl md:text-3xl">precision_manufacturing</span>
+</div>
+<h4 class="font-bold uppercase tracking-widest text-[10px] md:text-sm mb-2 md:mb-4">Execution</h4>
+<p class="text-[10px] md:text-xs text-on-surface-variant leading-relaxed">Ground management.</p>
+</div>
+<div class="text-center reveal-up" style="transition-delay: 0.4s">
+<div class="w-16 h-16 md:w-20 md:h-20 bg-surface-container-highest border border-primary/50 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 relative z-10 group hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-2xl md:text-3xl">auto_awesome</span>
+</div>
+<h4 class="font-bold uppercase tracking-widest text-[10px] md:text-sm mb-2 md:mb-4">Celebration</h4>
+<p class="text-[10px] md:text-xs text-on-surface-variant leading-relaxed">Enjoying the magic.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12 md:gap-gutter">
+<div class="lg:col-span-1 text-center lg:text-left">
+<h2 class="font-display-lg text-3xl md:text-headline-lg mb-6 leading-tight">The AS <br/> <span class="text-primary italic">Standard</span></h2>
+<p class="text-on-surface-variant mb-10 text-sm md:text-base">Why prominent individuals and companies trust us with their important moments.</p>
+<button class="bg-primary text-on-primary px-8 py-4 font-bold uppercase tracking-widest text-xs">Download Brochure</button>
+</div>
+<div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+<div class="glass-card p-8 md:p-12">
+<h4 class="text-primary font-display-lg text-2xl md:text-headline-md mb-4 italic">01</h4>
+<h3 class="text-lg font-bold mb-4 uppercase">End-to-End</h3>
+<p class="text-on-surface-variant text-xs md:text-sm">We handle everything from the first invitation to the final departure.</p>
+</div>
+<div class="glass-card p-8 md:p-12">
+<h4 class="text-primary font-display-lg text-2xl md:text-headline-md mb-4 italic">02</h4>
+<h3 class="text-lg font-bold mb-4 uppercase">Creative Concepts</h3>
+<p class="text-on-surface-variant text-xs md:text-sm">Our creative team develops custom themes that haven't been seen before.</p>
+</div>
+<div class="glass-card p-8 md:p-12">
+<h4 class="text-primary font-display-lg text-2xl md:text-headline-md mb-4 italic">03</h4>
+<h3 class="text-lg font-bold mb-4 uppercase">Elite Vendors</h3>
+<p class="text-on-surface-variant text-xs md:text-sm">Access to the highest quality catering and entertainment vendors.</p>
+</div>
+<div class="glass-card p-8 md:p-12">
+<h4 class="text-primary font-display-lg text-2xl md:text-headline-md mb-4 italic">04</h4>
+<h3 class="text-lg font-bold mb-4 uppercase">Flawless Tech</h3>
+<p class="text-on-surface-variant text-xs md:text-sm">Using latest AV technology and VR previews for immersive experiences.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto overflow-hidden">
+<div class="mb-12 md:mb-20 text-center">
+<h2 class="font-display-lg text-3xl md:text-headline-lg">Words from <span class="text-primary italic">Connoisseurs</span></h2>
+</div>
+<!-- Mobile optimization: touch-friendly scroll -->
+<div class="flex gap-6 md:gap-8 overflow-x-auto pb-12 no-scrollbar snap-x cursor-grab" id="testimonial-slider">
+<div class="min-w-[300px] md:min-w-[400px] glass-card p-8 md:p-10 snap-center">
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-base md:text-lg mb-8 leading-relaxed">"The level of detail was staggering. They turned our corporate anniversary into a galactic experience."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary text-sm">RK</div>
+<div>
+<h5 class="font-bold uppercase tracking-wider text-[10px] md:text-xs">Rajesh Kumar</h5>
+<p class="text-[8px] md:text-[10px] text-on-surface-variant uppercase">CEO, Nexus Tech</p>
+</div>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[400px] glass-card p-8 md:p-10 snap-center">
+<div class="flex gap-1 text-primary mb-6">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-base md:text-lg mb-8 leading-relaxed">"AS Events handled our daughter's wedding with such grace. It was truly magical and stress-free."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary text-sm">AP</div>
+<div>
+<h5 class="font-bold uppercase tracking-wider text-[10px] md:text-xs">Anjali Priya</h5>
+<p class="text-[8px] md:text-[10px] text-on-surface-variant uppercase">Blogger</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+<h2 class="font-display-lg text-3xl md:text-headline-lg text-center mb-12 md:mb-16 italic">Curiosities</h2>
+<div class="space-y-4">
+<div class="glass-card rounded-none overflow-hidden group">
+<button class="w-full p-6 md:p-8 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+<span class="font-bold uppercase tracking-widest text-[10px] md:text-sm">How early should we book?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300">expand_more</span>
+</button>
+<div class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-6 md:px-8 opacity-0">
+<p class="pb-8 text-xs md:text-sm text-on-surface-variant">For large weddings, we recommend 6-8 months. For private parties, 2-3 months is sufficient.</p>
+</div>
+</div>
+<div class="glass-card rounded-none overflow-hidden group">
+<button class="w-full p-6 md:p-8 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+<span class="font-bold uppercase tracking-widest text-[10px] md:text-sm">Destination events?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300">expand_more</span>
+</button>
+<div class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-6 md:px-8 opacity-0">
+<p class="pb-8 text-xs md:text-sm text-on-surface-variant">Yes, we specialize in destination events worldwide, managing all logistics globally.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-20 md:py-section-gap px-margin-mobile md:px-margin-desktop" id="contact">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-16 md:mb-24">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 leading-tight">Let's Create Your <span class="text-primary italic">Dream Event</span></h2>
+<p class="text-on-surface-variant max-w-xl mx-auto text-base md:text-lg mb-10 md:mb-12">Ready to turn your vision into an iconic reality?</p>
+<button class="bg-primary text-on-primary w-full sm:w-auto px-12 md:px-16 py-5 md:py-6 font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-xs hover:tracking-[0.4em] transition-all">Start the Conversation</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
+<div class="glass-card p-8 md:p-10 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4 md:mb-6">chat</span>
+<h5 class="uppercase tracking-widest text-[8px] md:text-xs mb-2">WhatsApp</h5>
+<p class="font-bold text-sm md:text-base">+91 98765 43210</p>
+</div>
+<div class="glass-card p-8 md:p-10 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4 md:mb-6">call</span>
+<h5 class="uppercase tracking-widest text-[8px] md:text-xs mb-2">Phone</h5>
+<p class="font-bold text-sm md:text-base">+91 98765 43211</p>
+</div>
+<div class="glass-card p-8 md:p-10 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4 md:mb-6">camera_alt</span>
+<h5 class="uppercase tracking-widest text-[8px] md:text-xs mb-2">Instagram</h5>
+<p class="font-bold text-sm md:text-base">@as_events_mgmt</p>
+</div>
+<div class="glass-card p-8 md:p-10 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4 md:mb-6">mail</span>
+<h5 class="uppercase tracking-widest text-[8px] md:text-xs mb-2">Email</h5>
+<p class="font-bold text-sm md:text-base truncate w-full">events@asmanagement.com</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-primary/10 w-full py-16 md:py-section-gap overflow-hidden">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 px-6 md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<a class="font-display-lg text-3xl md:text-headline-lg text-primary mb-6 block" href="#">AS Events</a>
+<p class="text-on-surface-variant text-xs md:text-sm leading-relaxed mb-8">Redefining the art of gathering through meticulous planning and artistic execution. Based in India.</p>
+</div>
+<div>
+<h5 class="font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6 md:mb-8 text-primary">Quick Links</h5>
+<ul class="space-y-4 text-on-surface-variant text-xs md:text-sm">
+<li><a class="hover:text-primary transition-colors" href="#home">Home</a></li>
+<li><a class="hover:text-primary transition-colors" href="#about">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#services">Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6 md:mb-8 text-primary">Information</h5>
+<ul class="space-y-4 text-on-surface-variant text-xs md:text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Press Kit</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6 md:mb-8 text-primary">Connect</h5>
+<div class="flex gap-4">
+<a class="w-10 h-10 border border-primary/20 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">face_nod</span>
+</a>
+<a class="w-10 h-10 border border-primary/20 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+</a>
+<a class="w-10 h-10 border border-primary/20 rounded-full flex items-center justify-center hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop mt-16 md:mt-24 pt-8 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-[10px] md:text-xs text-on-surface-variant uppercase tracking-widest text-center">© 2024 AS Events &amp; Management. All rights reserved.</p>
+<div class="flex gap-8">
+<span class="text-[8px] md:text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">Designed for Excellence</span>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+        // Magnetic Button Effect (Optimized for performance)
+        if (window.innerWidth > 1024) {
+            document.querySelectorAll('.magnetic-area').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.4}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0, 0)`;
+                });
+            });
+        }
+
+        // Hamburger Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        function toggleMenu() {
+            mobileNav.classList.toggle('active');
+            document.body.classList.toggle('mobile-menu-open');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuClose.addEventListener('click', toggleMenu);
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                content.style.opacity = '0';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.opacity = '1';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Horizontal Slider Dragging
+        const slider = document.getElementById('testimonial-slider');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        slider.addEventListener('touchstart', (e) => {
+            isDown = true;
+            startX = e.touches[0].pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        slider.addEventListener('mouseleave', () => { isDown = false; });
+        slider.addEventListener('mouseup', () => { isDown = false; });
+        slider.addEventListener('touchend', () => { isDown = false; });
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+        slider.addEventListener('touchmove', (e) => {
+            if (!isDown) return;
+            const x = e.touches[0].pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>
